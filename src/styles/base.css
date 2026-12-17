@@ -1,0 +1,229 @@
+/* =========================================================
+   Reset, tipografía base, utilidades y cursor Ki.
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  scrollbar-color: #2b3446 #06070b;
+}
+
+body {
+  background-color: var(--bg-dark);
+  overflow-x: clip;
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body.loading {
+  overflow: hidden;
+}
+
+::selection {
+  background: rgba(255, 122, 24, 0.4);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ki-gold);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #06070b;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #33405a, #1a2233);
+  border-radius: 999px;
+  border: 2px solid #06070b;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--ki-orange), #b45309);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Orbe de 4 estrellas (marca decorativa, 100% CSS) */
+.orb {
+  --orb-size: 44px;
+  position: relative;
+  display: inline-block;
+  width: var(--orb-size);
+  height: var(--orb-size);
+  border-radius: 50%;
+  flex: none;
+  background: radial-gradient(circle at 34% 28%, #fff1c2 0%, #ffc43d 28%, #ff8a1e 60%, #b33a0b 100%);
+  box-shadow:
+    inset -4px -6px 10px rgba(92, 24, 0, 0.5),
+    inset 2px 2px 4px rgba(255, 255, 255, 0.35),
+    0 0 26px rgba(255, 122, 24, 0.5);
+  animation: orbFloat 3.2s ease-in-out infinite;
+}
+
+.orb i {
+  position: absolute;
+  width: 21%;
+  height: 21%;
+  background: #b91c1c;
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
+}
+.orb i:nth-child(1) { left: 40%; top: 15%; }
+.orb i:nth-child(2) { left: 17%; top: 39%; }
+.orb i:nth-child(3) { left: 62%; top: 39%; }
+.orb i:nth-child(4) { left: 40%; top: 62%; }
+
+@keyframes orbFloat {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-6px) rotate(4deg); }
+}
+
+/* =========================
+   CURSOR DE ENERGÍA KI
+   (bloque intacto) — estilos sin cambios
+   ========================= */
+/* =========================
+   CURSOR DE ENERGÍA KI
+   ========================= */
+#ki-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9000;
+}
+
+#ki-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff7d6 0%, var(--ki-gold) 45%, var(--ki-orange) 100%);
+  box-shadow: 0 0 16px var(--ki-orange), 0 0 32px rgba(255, 122, 24, 0.7);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 9001;
+  transition: width 0.2s ease, height 0.2s ease, opacity 0.2s ease;
+  opacity: 0;
+}
+
+#ki-dot.is-hover {
+  width: 28px;
+  height: 28px;
+}
+
+@media (pointer: fine) {
+  body {
+    cursor: none;
+  }
+  a,
+  button {
+    cursor: none;
+  }
+}
+
+@media (pointer: coarse) {
+  #ki-canvas,
+  #ki-dot {
+    display: none;
+  }
+}
+
+/* =========================
+   UTILIDADES TIPOGRÁFICAS
+   ========================= */
+/* =========================
+   UTILIDADES TIPOGRÁFICAS
+   ========================= */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  padding: 0.42rem 0.95rem 0.42rem 0.8rem;
+  margin-bottom: 0.9rem;
+  border-radius: 999px;
+  color: var(--eyebrow-color, #ffb27a);
+  background: rgba(6, 8, 13, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-color: color-mix(in srgb, var(--eyebrow-color, #ffb27a) 40%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--eyebrow-color, #ffb27a);
+  box-shadow: 0 0 10px var(--eyebrow-color, #ffb27a);
+}
+
+.eyebrow-blue {
+  --eyebrow-color: #38b6ff;
+  color: #93d8ff;
+}
+.eyebrow-orange {
+  --eyebrow-color: #ff7a18;
+  color: #ffb27a;
+}
+.eyebrow-purple {
+  --eyebrow-color: #b77cff;
+  color: #d8b8ff;
+}
+
+.giant-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.6rem, 15vw, 12.5rem);
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+  overflow: hidden;
+  padding-bottom: 0.07em;
+  margin-bottom: -0.07em;
+  text-shadow: 0 16px 48px rgba(0, 0, 0, 0.55);
+}
+
+.giant-title .char {
+  display: inline-block;
+  will-change: transform, opacity;
+}

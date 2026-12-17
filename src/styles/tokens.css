@@ -1,0 +1,30 @@
+/* =========================================================
+   DRAGON BALL — ¿JUSTICIA O PODER?
+   Tokens de diseño: paleta, tipografía, espaciados y curvas.
+   ========================================================= */
+
+:root {
+  --bg-dark: #06070b;
+  --bg-elevated: #0b0e16;
+  --bg-panel: rgba(14, 18, 28, 0.78);
+  --border-subtle: rgba(255, 255, 255, 0.11);
+  --hairline: rgba(255, 255, 255, 0.08);
+  --text-main: #f4f7fb;
+  --text-soft: #cbd5e4;
+  --text-muted: #98a4b8;
+
+  /* Paleta Dragon Ball */
+  --ki-orange: #ff7a18;
+  --ki-gold: #ffc43d;
+  --vegeta-blue: #18a0fb;
+  --gohan-purple: #a855f7;
+  --piccolo-green: #22c55e;
+
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Montserrat", "Inter", sans-serif;
+  --font-serif: "Cinzel", Georgia, serif;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-curtain: cubic-bezier(0.77, 0, 0.175, 1);
+  --container: 1240px;
+}

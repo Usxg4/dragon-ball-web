@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dragon Ball — ¿Justicia o Poder? Una lectura cinematográfica del universo Dragon Ball: Goku Black, Goku, los grandes duelos y el archivo visual de sus guerreros." />
+  <meta name="theme-color" content="#06070b" />
+  <title>Dragon Ball — ¿Justicia o Poder?</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='30%25' r='75%25'%3E%3Cstop offset='0' stop-color='%23ffd45e'/%3E%3Cstop offset='.55' stop-color='%23ff8a1e'/%3E%3Cstop offset='1' stop-color='%23c2410c'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='29' fill='url(%23g)' stroke='%237c2d12' stroke-width='2'/%3E%3Cg fill='%23b91c1c'%3E%3Cpolygon points='32,13 35,20 42,20 36,24 39,31 32,27 25,31 28,24 22,20 29,20'/%3E%3Cpolygon points='15,37 17,41 21,41 18,43 19,47 15,45 11,47 12,43 9,41 13,41'/%3E%3Cpolygon points='49,37 51,41 55,41 52,43 53,47 49,45 45,47 46,43 43,41 47,41'/%3E%3Cpolygon points='32,43 34,47 38,47 35,49 36,53 32,51 28,53 29,49 26,47 30,47'/%3E%3C/g%3E%3C/svg%3E" />
+
+  <!-- Fuentes: display grueso + editorial + sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@300;400;600;700;900&family=Montserrat:wght@800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Estilos modulares: tokens → base → secciones → layout -->
+  <link rel="stylesheet" href="src/styles/tokens.css" />
+  <link rel="stylesheet" href="src/styles/base.css" />
+  <link rel="stylesheet" href="src/styles/sections/hero.css" />
+  <link rel="stylesheet" href="src/styles/sections/marquee.css" />
+  <link rel="stylesheet" href="src/styles/sections/duel.css" />
+  <link rel="stylesheet" href="src/styles/sections/metrics.css" />
+  <link rel="stylesheet" href="src/styles/sections/timeline.css" />
+  <link rel="stylesheet" href="src/styles/sections/piccolo.css" />
+  <link rel="stylesheet" href="src/styles/sections/final.css" />
+  <link rel="stylesheet" href="src/styles/layout.css" />
+</head>
+<body class="loading">
+  <!-- PRELOADER 0% -> 100% -->
+  <div id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-brand">
+        <span class="orb" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>Dragon Ball · Archivo Visual</span>
+      </div>
+      <div id="preloader-percent">0%</div>
+      <div class="preloader-track">
+        <div id="preloader-bar"></div>
+      </div>
+      <div class="preloader-label" id="preloader-label">Revelando el archivo visual</div>
+    </div>
+  </div>
+
+  <!-- CURSOR DE KI (Canvas + Punto brillante) -->
+  <canvas id="ki-canvas" aria-hidden="true"></canvas>
+  <div id="ki-dot" aria-hidden="true"></div>
+
+  <!-- NAVBAR FLOTANTE -->
+  <header class="floating-nav">
+    <a class="nav-brand" href="#goku-black" aria-label="KAI · Archivo Visual — inicio">
+      <span class="orb" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </a>
+    <nav aria-label="Navegación principal">
+      <a href="#goku-black">Goku Black</a>
+      <a href="#goku">Goku</a>
+      <a href="#duelo">Duelo</a>
+      <a href="#gohan">Gohan</a>
+      <a href="#piccolo">Piccolo</a>
+      <a href="#final">Final</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- SECCIÓN 1: HERO GOKU BLACK (SSJ ROSÉ) -->
+    <section id="goku-black" class="hero-full hero-goku-black">
+      <div class="hero-bg" id="goku-black-bg"></div>
+      <div class="hero-vignette"></div>
+
+      <div class="hero-content-bottom">
+        <span class="eyebrow eyebrow-rose">El rostro prestado de la justicia</span>
+        <h1 class="giant-title split-title">GOKU BLACK</h1>
+        <p class="hero-tagline">Un dios en el cuerpo de un mortal. Goku Black desciende para imponer un orden absoluto: su luz carmesí no perdona y su convicción no admite réplica.</p>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: HERO GOKU + DOBLE GALERÍA INFINITA + MARQUESINA KANJI -->
+    <section id="goku" class="goku-section">
+      <div class="goku-stage">
+        <div class="hero-bg" id="goku-bg"></div>
+        <div class="hero-vignette goku-vignette"></div>
+
+        <article class="glass-bio-card reveal-up">
+          <span class="bio-kicker">El guerrero de corazón puro</span>
+          <h2>GOKU</h2>
+          <p>
+            Criado en la Tierra, convirtió cada derrota en un límite por superar.
+            Su Ki sereno y su instinto de combate lo llevan a despertar formas que desafían incluso a los dioses.
+          </p>
+          <div class="bio-tags">
+            <span>Ki</span>
+            <span>Ultra Instinto</span>
+            <span>Kamehameha</span>
+          </div>
+        </article>
+
+        <!-- Doble carrusel infinito en direcciones opuestas -->
+        <div class="dual-marquee-wrapper">
+          <div class="marquee-row marquee-left" id="marquee-row-1"></div>
+          <div class="marquee-row marquee-right" id="marquee-row-2"></div>
+        </div>
+      </div>
+
+      <!-- Marquesina tipográfica gigante -->
+      <div class="text-marquee" aria-hidden="true">
+        <div class="text-marquee-track" id="kanji-marquee"></div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: SCROLL HORIZONTAL FIJADO (GSAP SCROLLTRIGGER) -->
+    <section id="duelo" class="horizontal-section">
+      <div class="bg-kanji-watermark" aria-hidden="true">戦</div>
+
+      <div class="horizontal-track" id="horizontal-track">
+        <!-- Panel introductorio -->
+        <div class="horizontal-intro">
+          <span class="eyebrow eyebrow-orange">Duelo de leyendas</span>
+          <h2>Cuatro presencias,<br />un mismo abismo</h2>
+          <p>Desliza. Cuatro presencias se revelan en el abismo: postura, técnica y aura.</p>
+          <div class="intro-cue" aria-hidden="true">
+            <span class="intro-cue-arrow"></span>
+            <span>Desliza para avanzar</span>
+          </div>
+        </div>
+        <!-- Las tarjetas 01 - 04 se inyectan desde src/views/duelView.js -->
+      </div>
+
+      <div class="horizontal-hud" aria-hidden="true">
+        <span class="hud-label">Duelo</span>
+        <div class="hud-track"><div class="hud-fill" id="hud-fill"></div></div>
+        <span class="hud-count" id="hud-count">01 / 04</span>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: CITA + CONTADORES ANIMADOS -->
+    <section id="metricas" class="metrics-section">
+      <span class="eyebrow eyebrow-orange reveal-up">La filosofía del combate</span>
+      <blockquote class="epic-quote reveal-up">
+        El poder no se mide por lo que destruye, sino por lo que decide proteger.
+        La verdadera fuerza nace cuando el instinto y la voluntad eligen el mismo camino.
+      </blockquote>
+
+      <div class="counters-grid">
+        <div class="counter-item reveal-up">
+          <div class="counter-value" data-target="9000" data-prefix="+">0</div>
+          <span class="counter-label">Nivel de poder legendario</span>
+        </div>
+        <div class="counter-item reveal-up">
+          <div class="counter-value" id="scene-counter" data-target="37">0</div>
+          <span class="counter-label">Escenas en el archivo visual</span>
+        </div>
+        <div class="counter-item reveal-up">
+          <div class="counter-value" data-target="100" data-suffix="%">0</div>
+          <span class="counter-label">Voluntad Saiyajin</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: LÍNEA DE TIEMPO VERTICAL -->
+    <section id="cronica" class="timeline-section">
+      <div class="section-header reveal-up">
+        <span class="eyebrow eyebrow-orange">Crónica del Duelo</span>
+        <h2>Los momentos que forjaron la leyenda</h2>
+      </div>
+
+      <div class="timeline-container">
+        <div class="timeline-line">
+          <div class="timeline-line-fill" id="timeline-fill"></div>
+        </div>
+        <div id="timeline-list"></div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 6: SHOWCASE GOHAN (PANTALLA COMPLETA) -->
+    <section id="gohan" class="hero-full hero-gohan">
+      <div class="hero-bg parallax-bg" id="gohan-bg"></div>
+      <div class="hero-vignette gohan-vignette"></div>
+
+      <div class="hero-content-bottom">
+        <span class="eyebrow eyebrow-purple">Guerrero Místico</span>
+        <h2 class="giant-title split-title">GOHAN</h2>
+        <p class="hero-tagline">La calma antes del golpe. Gohan despierta un poder que solo responde a aquello que ama.</p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 7: SHOWCASE PICCOLO (ASIMÉTRICO + 3 TARJETAS) -->
+    <section id="piccolo" class="piccolo-section">
+      <div class="piccolo-top-grid">
+        <div class="piccolo-visuals">
+          <div class="piccolo-main-card reveal-up">
+            <img id="piccolo-main-img" alt="Piccolo de pie con los brazos cruzados frente a un cielo de nubes" width="1217" height="2042" />
+          </div>
+          <div class="piccolo-float-card" id="piccolo-float-wrap">
+            <img id="piccolo-float-img" alt="Orange Piccolo extendiendo la mano con su energía contenida" width="900" height="1200" />
+          </div>
+        </div>
+
+        <div class="piccolo-info reveal-up">
+          <span class="ghost-subtitle">Sabio de Namek</span>
+          <h2>PICCOLO</h2>
+          <p>
+            Un estratega que mide cada movimiento antes de darlo. Piccolo no busca el centro de la escena:
+            aparece cuando el equilibrio se rompe y la Tierra necesita una respuesta.
+          </p>
+          <div class="pill-tags">
+            <span>Maestro Namekiano</span>
+            <span>Estratega</span>
+            <span>Makankosappo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="piccolo-trio" id="piccolo-trio"></div>
+    </section>
+
+    <!-- SECCIÓN 8: CIERRE DRAMÁTICO -->
+    <section id="final" class="final-section">
+      <div class="final-watermark" aria-hidden="true">闘</div>
+      <div class="final-glow" aria-hidden="true"></div>
+      <div class="final-center reveal-up">
+        <span class="eyebrow eyebrow-orange">El veredicto</span>
+        <h2 class="final-question">
+          <span class="text-rose">¿Justicia</span>
+          <span class="text-white">o</span>
+          <span class="text-silver">Poder?</span>
+        </h2>
+        <button id="back-to-top" class="cta-pill" type="button">
+          <span>Volver arriba</span>
+          <span class="cta-arrow" aria-hidden="true">↑</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <strong>KAI <span class="footer-sep">·</span> ARCHIVO VISUAL</strong>
+      <p>Una lectura cinematográfica de Dragon Ball: poder, disciplina y destino.</p>
+    </div>
+    <div class="footer-links" aria-label="Enlaces del pie de página">
+      <a href="#goku-black">Goku Black</a>
+      <a href="#goku">Goku</a>
+      <a href="#duelo">Duelo</a>
+      <a href="#gohan">Gohan</a>
+      <a href="#piccolo">Piccolo</a>
+      <a href="#final">Final</a>
+    </div>
+    <div class="footer-bottom">
+      <span>KAI · Archivo Visual — 2026</span>
+      <span>Dragon Ball y sus personajes pertenecen a sus respectivos autores y titulares.</span>
+    </div>
+  </footer>
+
+  <!-- GSAP + ScrollTrigger locales, SIN MODIFICAR (se cargan antes del módulo principal) -->
+  <script src="lib/gsap.min.js"></script>
+  <script src="lib/ScrollTrigger.min.js"></script>
+
+  <!-- Punto de entrada único de la aplicación modular (ES Modules nativos) -->
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

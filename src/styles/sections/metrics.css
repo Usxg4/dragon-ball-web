@@ -1,0 +1,75 @@
+/* =========================
+   SECCIÓN CITA + CONTADORES
+   ========================= */
+.metrics-section {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(5rem, 11vw, 8.5rem) clamp(1.25rem, 6vw, 4rem);
+  text-align: center;
+  background: radial-gradient(60% 45% at 50% 32%, rgba(255, 122, 24, 0.09), transparent 70%);
+}
+
+.epic-quote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2.3vw, 1.95rem);
+  font-weight: 700;
+  line-height: 1.6;
+  color: #e9eef7;
+  max-width: 880px;
+  margin: 1.5rem auto 4.2rem;
+  text-wrap: balance;
+}
+
+.epic-quote::before {
+  content: "“";
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 4.4rem;
+  line-height: 0.55;
+  font-weight: 700;
+  color: var(--ki-orange);
+  margin-bottom: 1.3rem;
+  text-shadow: 0 0 34px rgba(255, 122, 24, 0.45);
+}
+
+.counters-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 2.6rem;
+}
+
+.counter-item {
+  position: relative;
+  padding: 0 1.25rem;
+}
+
+.counter-item + .counter-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12%;
+  bottom: 12%;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.18), transparent);
+}
+
+.counter-value {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6.2vw, 5.2rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 0.7rem;
+  background: linear-gradient(180deg, #ffffff 35%, #8b9ab3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.counter-label {
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+}

@@ -1,0 +1,219 @@
+/* =========================
+   SHOWCASE PICCOLO
+   ========================= */
+#piccolo {
+  scroll-margin-top: 104px;
+}
+
+.piccolo-section {
+  position: relative;
+  isolation: isolate;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: clamp(4.5rem, 10vw, 8.5rem) clamp(1.25rem, 6vw, 4.5rem);
+}
+
+.piccolo-section::before {
+  content: "";
+  position: absolute;
+  inset: 0 -50vw;
+  z-index: -1;
+  background:
+    radial-gradient(45% 38% at 30% 32%, rgba(34, 197, 94, 0.1), transparent 70%),
+    radial-gradient(40% 40% at 75% 80%, rgba(168, 85, 247, 0.07), transparent 70%);
+  pointer-events: none;
+}
+
+.piccolo-top-grid {
+  display: grid;
+  grid-template-columns: 1.02fr 1fr;
+  gap: clamp(2.25rem, 6vw, 5rem);
+  align-items: center;
+  margin-bottom: clamp(3.5rem, 7vw, 5rem);
+}
+
+.piccolo-visuals {
+  position: relative;
+  padding-right: 18%;
+  padding-bottom: 2.75rem;
+}
+
+.piccolo-main-card {
+  position: relative;
+  width: 82%;
+  aspect-ratio: 3 / 5;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: #0a0f0c;
+  box-shadow: 0 34px 70px rgba(0, 0, 0, 0.55);
+}
+
+.piccolo-main-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(4, 8, 6, 0.55), transparent 45%);
+  pointer-events: none;
+}
+
+.piccolo-main-card img,
+.piccolo-float-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.piccolo-main-card img {
+  object-position: 50% 50%;
+}
+
+.piccolo-float-card {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 46%;
+  aspect-ratio: 3 / 4;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid rgba(74, 222, 128, 0.55);
+  background: #060b08;
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.72), 0 0 36px rgba(34, 197, 94, 0.18);
+  will-change: transform;
+}
+
+.piccolo-float-card img {
+  object-position: 50% 50%;
+}
+
+.ghost-subtitle {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(74, 222, 128, 0.82);
+}
+
+.piccolo-info h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5.5vw, 4.4rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 1.1rem;
+  text-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+}
+
+.piccolo-info p {
+  color: var(--text-soft);
+  font-size: 1rem;
+  line-height: 1.75;
+  margin-bottom: 1.7rem;
+  max-width: 48ch;
+}
+
+.pill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.pill-tags span {
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  background: rgba(34, 197, 94, 0.09);
+  color: #b9f6cf;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.pill-tags span:hover {
+  background: rgba(34, 197, 94, 0.18);
+  border-color: rgba(74, 222, 128, 0.7);
+  transform: translateY(-2px);
+}
+
+.piccolo-trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.trio-card {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #0a0f0c;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.trio-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(5, 8, 7, 0.94) 0%, rgba(5, 8, 7, 0.38) 38%, transparent 62%);
+  pointer-events: none;
+}
+
+.trio-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease-out);
+}
+
+.trio-card:hover {
+  border-color: rgba(74, 222, 128, 0.5);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5), 0 0 34px rgba(34, 197, 94, 0.14);
+}
+
+.trio-card:hover img {
+  transform: scale(1.08);
+}
+
+.trio-index {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  z-index: 2;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #eafff1;
+  background: rgba(6, 10, 8, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.trio-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 2;
+  padding: 1.15rem 1.2rem;
+}
+
+.trio-caption strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  margin-bottom: 0.15rem;
+}
+
+.trio-caption span {
+  font-size: 0.8rem;
+  color: #b9c5d6;
+}
