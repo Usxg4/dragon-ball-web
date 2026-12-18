@@ -1,6 +1,5 @@
 import { qs } from "../core/dom.js";
 
-/** Inyecta la línea de tiempo vertical en #timeline-list. */
 export function renderTimeline(items) {
   const timelineList = qs("#timeline-list");
   if (!timelineList) return;
@@ -12,7 +11,7 @@ export function renderTimeline(items) {
         <article class="timeline-item ${reversed} reveal-up" style="--step-color:${item.accent}; --dot-color:${item.accent}">
           <span class="timeline-dot" aria-hidden="true"></span>
           <div class="timeline-media">
-            <img src="${item.img}" alt="${item.alt || item.title + " — " + item.saga}" width="${item.width || 1280}" height="${item.height || 800}" style="object-position:${item.position || "50% 50%"}" draggable="false" />
+            <img src="${item.img}" alt="${item.alt || item.title + " — " + item.saga}" width="${item.width || 1280}" height="${item.height || 800}" loading="eager" decoding="async" style="object-position:${item.position || "50% 50%"}" draggable="false" />
           </div>
           <div class="timeline-text">
             <div class="timeline-meta">

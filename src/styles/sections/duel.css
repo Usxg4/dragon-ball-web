@@ -1,6 +1,3 @@
-/* =========================
-   SCROLL HORIZONTAL FIJADO (GSAP)
-   ========================= */
 .horizontal-section {
   position: relative;
   height: 100vh;
@@ -18,7 +15,7 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
+  transform: translate3d(-50%, -50%, 0);
   font-family: var(--font-serif);
   font-size: clamp(18rem, 44vw, 42rem);
   font-weight: 900;
@@ -35,6 +32,7 @@
   align-items: center;
   gap: clamp(1.75rem, 4.5vw, 4.5rem);
   padding: 0 clamp(1.5rem, 7vw, 7rem);
+  transform: translate3d(0, 0, 0);
   will-change: transform;
 }
 
@@ -97,7 +95,6 @@
   50% { transform: translateX(8px); opacity: 1; }
 }
 
-/* Tarjetas de combate 01 - 04 */
 .duel-card {
   --card-accent: var(--vegeta-blue);
   position: relative;
@@ -110,11 +107,10 @@
   padding: clamp(1rem, 2.4vw, 1.9rem);
   border-radius: 28px;
   overflow: hidden;
-  background: linear-gradient(150deg, rgba(22, 27, 41, 0.86), rgba(9, 11, 18, 0.8));
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 34px 80px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  contain: layout style paint;
+  background: linear-gradient(150deg, rgba(22, 27, 41, 0.97), rgba(9, 11, 18, 0.94));
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
 .duel-card::before {
@@ -125,19 +121,6 @@
   z-index: 1;
   background: linear-gradient(90deg, transparent, var(--card-accent) 30%, #ffffff 50%, var(--card-accent) 70%, transparent);
   opacity: 0.75;
-}
-
-.duel-card::after {
-  content: "";
-  position: absolute;
-  width: 340px;
-  height: 340px;
-  right: -140px;
-  top: -160px;
-  border-radius: 50%;
-  pointer-events: none;
-  background: radial-gradient(circle, rgba(24, 160, 251, 0.22), transparent 65%);
-  background: radial-gradient(circle, color-mix(in srgb, var(--card-accent) 26%, transparent), transparent 65%);
 }
 
 .duel-card-media {
@@ -156,11 +139,6 @@
   height: 100%;
   object-fit: cover;
   object-position: center center;
-  transition: transform 1s var(--ease-out);
-}
-
-.duel-card:hover .duel-card-media img {
-  transform: scale(1.05);
 }
 
 .duel-card-media::after {
@@ -185,10 +163,8 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   color: #ffffff;
-  background: rgba(6, 7, 11, 0.76);
+  background: rgba(6, 7, 11, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
 }
 
 .duel-badge::before {
@@ -254,6 +230,9 @@
 }
 
 .stat-row-header span:last-child {
+  flex: 0 0 3ch;
+  min-width: 3ch;
+  text-align: right;
   color: var(--card-accent);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
@@ -269,11 +248,12 @@
 
 .stat-fill {
   height: 100%;
-  width: 0%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
   border-radius: 999px;
-  background: var(--card-accent);
   background: linear-gradient(90deg, color-mix(in srgb, var(--card-accent) 55%, #0b0e16), var(--card-accent));
-  box-shadow: 0 0 14px rgba(255, 255, 255, 0.14);
 }
 
 .horizontal-hud {
@@ -287,10 +267,8 @@
   gap: 0.85rem;
   padding: 0.5rem 0.95rem;
   border-radius: 999px;
-  background: rgba(8, 10, 16, 0.6);
+  background: rgba(8, 10, 16, 0.86);
   border: 1px solid var(--border-subtle);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   font-size: 0.64rem;
   font-weight: 700;
   letter-spacing: 0.2em;
@@ -308,13 +286,36 @@
 }
 
 .hud-fill {
-  width: 0%;
+  width: 100%;
   height: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
   background: linear-gradient(90deg, var(--ki-orange), var(--ki-gold), var(--vegeta-blue));
-  box-shadow: 0 0 10px rgba(255, 196, 61, 0.6);
 }
 
 .hud-count {
+  display: inline-grid;
+  min-width: 7ch;
+  text-align: right;
   color: #ffffff;
   font-variant-numeric: tabular-nums;
+}
+
+.hud-value {
+  grid-area: 1 / 1;
+  text-align: right;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  will-change: opacity;
+}
+
+.hud-value.is-current {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud-value {
+    transition: none;
+  }
 }

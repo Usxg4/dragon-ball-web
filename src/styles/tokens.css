@@ -1,7 +1,3 @@
-/* =========================================================
-   DRAGON BALL — ¿JUSTICIA O PODER?
-   Tokens de diseño: paleta, tipografía, espaciados y curvas.
-   ========================================================= */
 
 :root {
   --bg-dark: #06070b;
@@ -13,7 +9,6 @@
   --text-soft: #cbd5e4;
   --text-muted: #98a4b8;
 
-  /* Paleta Dragon Ball */
   --ki-orange: #ff7a18;
   --ki-gold: #ffc43d;
   --vegeta-blue: #18a0fb;

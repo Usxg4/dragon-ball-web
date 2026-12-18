@@ -1,13 +1,14 @@
-/**
- * Dragon Ball — ¿Justicia o Poder?
- * Capa de Datos: catálogo centralizado de imágenes, textos, stats y encuadres.
- * No contiene lógica de DOM ni de animación.
- * Todas las imágenes son archivos locales dentro de /img.
- */
+
+export const brand = {
+  monogram: "USXG4",
+  author: "Euliser Urrego",
+  role: "Dirección Creativa & Desarrollo Frontend",
+  githubUrl: "https://github.com/Usxg4",
+  repoUrl: "https://github.com/Usxg4/dragon-ball-web",
+  year: "2026"
+};
 
 export const content = {
-  /* Fondos panorámicos 16:9 (1920 × 1080 o superior)
-     position / mobilePosition → background-position de encuadre */
   heroes: {
     gokuBlack: {
       id: "goku-black-bg",
@@ -18,8 +19,8 @@ export const content = {
     goku: {
       id: "goku-bg",
       img: "img/hero-goku.jpg",
-      position: "58% 45%",
-      mobilePosition: "68% 42%"
+      position: "50% 50%",
+      mobilePosition: "50% 50%"
     },
     gohan: {
       id: "gohan-bg",
@@ -29,7 +30,6 @@ export const content = {
     }
   },
 
-  /* Doble carrusel infinito — fila superior (11 escenas) */
   marqueeRow1: [
     { alt: "Goku Ultra Instinto, mirada plateada", label: "Goku Ultra Instinto", img: "img/galeria-01.jpg" },
     { alt: "Goku Ultra Instinto frente al cosmos violeta", label: "Ultra Instinto · Cosmos", img: "img/galeria-02.jpg" },
@@ -44,7 +44,6 @@ export const content = {
     { alt: "Gohan Super Saiyajin 2 cargando un Kamehameha", label: "Gohan SSJ 2 · Kamehameha", img: "img/galeria-11.jpg" }
   ],
 
-  /* Doble carrusel infinito — fila inferior (11 escenas distintas) */
   marqueeRow2: [
     { alt: "Vegeta Super Saiyajin herido en luz dorada", label: "Vegeta Super Saiyajin", img: "img/galeria-12.jpg" },
     { alt: "Vegeta Super Saiyajin Blue liberando su grito", label: "Vegeta Blue · Grito", img: "img/galeria-13.jpg" },
@@ -59,7 +58,6 @@ export const content = {
     { alt: "Goku niño sentado en un bosque mágico", label: "Goku niño · Bosque", img: "img/galeria-22.jpg" }
   ],
 
-  /* Marquesina tipográfica */
   kanjiWords: [
     { text: "超サイヤ人ロゼ", outline: false },
     { text: "Goku Black", outline: true },
@@ -75,19 +73,18 @@ export const content = {
     { text: "魔人ブウ", outline: true }
   ],
 
-  /* Tarjetas del scroll horizontal — arte 16:9 (1920 × 1080 / superiores) */
   duelCards: [
     {
       num: "01",
       badge: "Kaioshin caído",
       title: "Juicio Divino",
-      desc: "Zamasu desciende con un halo de luz prestada y una convicción inquebrantable: purgar el universo para restaurar un orden que considera sagrado.",
+      desc: "Zamasu no busca destruir el universo: busca purificarlo. Su fe en un orden sagrado convierte cada golpe en una sentencia.",
       accent: "#a855f7",
       img: "img/duelo-01-zamasu.jpg",
       alt: "Zamasu en primer plano con mirada desafiante y aura púrpura",
       position: "50% 42%",
-      width: 1920,
-      height: 1080,
+      width: 1200,
+      height: 675,
       stats: [
         { name: "Poder Divino", value: 97 },
         { name: "Precisión", value: 93 },
@@ -98,13 +95,13 @@ export const content = {
       num: "02",
       badge: "Fusión Potara",
       title: "Final Kamehameha",
-      desc: "Dos guerreros en un solo cuerpo. Vegito Blue concentra el Ki de Goku y Vegeta en una descarga capaz de doblegar la voluntad de un dios.",
+      desc: "Dos voluntades, un solo cuerpo. Vegito Blue reúne el Ki de Goku y Vegeta en una descarga que desafía la autoridad de los dioses.",
       accent: "#38bdf8",
       img: "img/duelo-02-vegito-blue.jpg",
       alt: "Vegito Blue gritando mientras concentra su aura azul",
       position: "55% 42%",
-      width: 5760,
-      height: 3240,
+      width: 1200,
+      height: 675,
       stats: [
         { name: "Fuerza", value: 99 },
         { name: "Velocidad", value: 97 },
@@ -113,15 +110,15 @@ export const content = {
     },
     {
       num: "03",
-      badge: "Maldad Pura",
+      badge: "Caos primordial",
       title: "Instinto de Caos",
-      desc: "Sin código ni lealtad, Majin Buu pelea desde el puro impulso. Cada risa anuncia una energía rosada que desborda los límites del campo de batalla.",
+      desc: "Majin Buu no obedece a ninguna doctrina. Pelea desde el impulso, y su energía rosada convierte el campo de batalla en un territorio sin reglas.",
       accent: "#d946ef",
       img: "img/duelo-03-majin-buu.jpg",
       alt: "Majin Buu elevando el puño entre relámpagos rosados",
       position: "46% 55%",
-      width: 1920,
-      height: 1080,
+      width: 1200,
+      height: 675,
       stats: [
         { name: "Energía", value: 98 },
         { name: "Regeneración", value: 100 },
@@ -132,13 +129,13 @@ export const content = {
       num: "04",
       badge: "Saiyajin Divino",
       title: "Filo Carmesí",
-      desc: "Con el cuerpo de Goku y el alma de un Kaioshin, Goku Black convierte la luz divina en una hoja de energía rosa. Su calma es tan peligrosa como su filo.",
+      desc: "Con el cuerpo de Goku y la convicción de un Kaioshin, Goku Black convierte la luz divina en una hoja rosa. Su calma es tan letal como su filo.",
       accent: "#f43f5e",
       img: "img/duelo-04-goku-black.jpg",
       alt: "Goku Black Super Saiyajin Rosé concentrando energía carmesí en su mano",
       position: "50% 45%",
-      width: 3840,
-      height: 2160,
+      width: 1200,
+      height: 675,
       stats: [
         { name: "Poder", value: 97 },
         { name: "Velocidad", value: 98 },
@@ -147,13 +144,12 @@ export const content = {
     }
   ],
 
-  /* Línea de tiempo vertical (16:10) */
   timeline: [
     {
       chapter: "Capítulo 01",
       saga: "Saga Namek",
       title: "Cielo Carmesí",
-      desc: "En un Namek al borde del colapso, Goku despierta el poder legendario del Super Saiyajin frente a Freezer y concentra su último Kamehameha entre relámpagos.",
+      desc: "En un Namek al borde del colapso, Goku despierta el Super Saiyajin frente a Freezer. El mito deja de ser leyenda y se convierte en una advertencia.",
       accent: "#f43f5e",
       img: "img/cronica-01-cielo-carmesi.jpg",
       alt: "Goku Super Saiyajin concentrando su energía bajo un cielo carmesí",
@@ -165,7 +161,7 @@ export const content = {
       chapter: "Capítulo 02",
       saga: "Saga Majin Buu",
       title: "Cicatrices y Voluntad",
-      desc: "Bajo el sello Majin, Vegeta recuerda lo que realmente importa y desata una batalla que redefine su destino para siempre.",
+      desc: "Bajo el sello de Majin Buu, Vegeta elige el sacrificio antes que la obediencia. Su derrota más dura es también su primera victoria moral.",
       accent: "#a855f7",
       img: "img/cronica-02-cicatrices-voluntad.jpg",
       alt: "Vegeta enfrentando su destino en una batalla decisiva",
@@ -177,7 +173,7 @@ export const content = {
       chapter: "Capítulo 03",
       saga: "Torneo de la Fuerza",
       title: "Torneo del Poder",
-      desc: "En el Torneo de la Fuerza, Goku despierta el Ultra Instinto frente a Jiren: dos voluntades al límite que hacen temblar los cimientos del universo.",
+      desc: "Frente a Jiren, Goku encuentra el Ultra Instinto en el límite exacto de su cuerpo. La voluntad se impone cuando la fuerza ya no alcanza.",
       accent: "#38bdf8",
       img: "img/cronica-03-torneo-poder.jpg",
       alt: "Goku Ultra Instinto frente a Jiren en el Torneo de la Fuerza",
@@ -187,7 +183,6 @@ export const content = {
     }
   ],
 
-  /* Showcase Piccolo: 2 piezas principales + trío editorial */
   piccolo: {
     main: {
       img: "img/piccolo-principal.jpg",
@@ -224,9 +219,9 @@ export const content = {
       },
       {
         title: "Despertar",
-        subtitle: "Poder Namekiano",
+        subtitle: "Poder namekiano",
         img: "img/piccolo-despertar.jpg",
-        alt: "Piccolo despertando su poder Namekiano entre luz blanca",
+        alt: "Piccolo despertando su poder namekiano entre luz blanca",
         position: "45% 50%",
         width: 900,
         height: 675
@@ -235,7 +230,6 @@ export const content = {
   }
 };
 
-/* Total real de escenas del archivo visual (se muestra en el contador de la galería). */
 export const sceneCount = (() => {
   const { heroes, marqueeRow1, marqueeRow2, duelCards, timeline, piccolo } = content;
   return (
@@ -250,5 +244,4 @@ export const sceneCount = (() => {
   );
 })();
 
-/* Fuentes de los fondos de héroe para la precarga real del preloader. */
 export const heroSources = Object.values(content.heroes).map((hero) => hero.img);

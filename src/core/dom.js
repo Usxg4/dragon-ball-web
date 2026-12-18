@@ -1,7 +1,3 @@
-/**
- * Helpers de DOM y utilidades de precarga de imágenes.
- * Sin datos de contenido ni animaciones: solo utilidades reutilizables.
- */
 
 export function qs(selector, root = document) {
   return root.querySelector(selector);
@@ -11,16 +7,12 @@ export function qsa(selector, root = document) {
   return Array.from(root.querySelectorAll(selector));
 }
 
-/** Aplica el fondo y su encuadre responsive mediante custom properties CSS. */
 export function applyHeroBackground(el, hero) {
   if (!el || !hero) return;
   const url = `url("${hero.img}")`;
   el.style.backgroundImage = url;
   if (hero.position) el.style.setProperty("--bg-pos", hero.position);
   if (hero.mobilePosition) el.style.setProperty("--bg-pos-mobile", hero.mobilePosition);
-  // Expone la misma imagen al contenedor para capas ambientales (p. ej. fondo desenfocado de Goku).
-  // La URL se resuelve de forma absoluta porque las variables CSS se interpretan
-  // respecto a la hoja de estilos donde se usan, no respecto al HTML.
   if (el.parentElement) {
     const absoluteUrl = new URL(hero.img, document.baseURI).href;
     el.parentElement.style.setProperty("--hero-image", `url("${absoluteUrl}")`);
@@ -28,13 +20,11 @@ export function applyHeroBackground(el, hero) {
   }
 }
 
-/** Primera parte del texto de accesibilidad, usada como etiqueta corta. */
 export function shortLabel(text) {
   const first = String(text).split(",")[0].trim();
   return first || String(text);
 }
 
-/** Divide títulos `.split-title` en letras individuales (`.char`). */
 export function splitTitles(root = document) {
   qsa(".split-title", root).forEach((el) => {
     const text = el.textContent.trim();
@@ -44,51 +34,121 @@ export function splitTitles(root = document) {
   });
 }
 
-/** Promesa que resuelve cuando una imagen carga o falla (nunca bloquea). */
-export function waitForImage(img) {
+function settleWithin(promise, timeoutMs) {
   return new Promise((resolve) => {
-    if (img.complete) {
-      resolve();
-      return;
-    }
-    const done = () => {
-      img.removeEventListener("load", done);
-      img.removeEventListener("error", done);
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
       resolve();
     };
-    img.addEventListener("load", done);
-    img.addEventListener("error", done);
+    const timer = setTimeout(finish, timeoutMs);
+    Promise.resolve(promise).then(finish, finish);
   });
 }
 
-/** Precarga explícita de una fuente de imagen (para fondos CSS). */
+const DECODE_TIMEOUT_MS = 2600;
+const MAX_PARALLEL_DECODES = 4;
+const decodeQueue = [];
+let activeDecodes = 0;
+
+function pumpDecodeQueue() {
+  while (activeDecodes < MAX_PARALLEL_DECODES && decodeQueue.length) {
+    const job = decodeQueue.shift();
+    activeDecodes++;
+    const started = Promise.resolve().then(() => job.img.decode());
+    settleWithin(started, DECODE_TIMEOUT_MS).finally(() => {
+      activeDecodes--;
+      job.resolve();
+      pumpDecodeQueue();
+    });
+  }
+}
+
+export function decodeImage(img) {
+  if (!img || typeof img.decode !== "function") return Promise.resolve();
+  return new Promise((resolve) => {
+    decodeQueue.push({ img, resolve });
+    pumpDecodeQueue();
+  });
+}
+
+export function waitForImage(img, { decode = true } = {}) {
+  return new Promise((resolve) => {
+    const afterLoad = () => {
+      if (!decode) {
+        resolve();
+        return;
+      }
+      decodeImage(img).then(resolve);
+    };
+
+    const done = () => {
+      img.removeEventListener("load", done);
+      img.removeEventListener("error", done);
+      if (img.naturalWidth > 0) afterLoad();
+      else resolve();
+    };
+
+    if (img.complete) {
+      if (img.naturalWidth > 0) afterLoad();
+      else resolve();
+      return;
+    }
+    img.addEventListener("load", done, { once: true });
+    img.addEventListener("error", done, { once: true });
+  });
+}
+
 export function preloadImage(src) {
   const img = new Image();
+  img.decoding = "async";
   const task = waitForImage(img);
   img.src = src;
   return task;
 }
 
-/** Espera a las fuentes del documento sin rechazar nunca. */
 export function fontsReady() {
-  const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-  return ready.catch(() => {});
+  if (!document.fonts || !document.fonts.ready) return Promise.resolve();
+  return settleWithin(document.fonts.ready.catch(() => {}), 3200);
 }
 
-/**
- * Reúne las tareas de precarga reales de la página:
- * fondos de héroe + todas las <img> renderizadas + fuentes.
- */
 export function collectPreloadTasks(heroSources = []) {
-  const heroTasks = heroSources.map(preloadImage);
-  const pageImageTasks = Array.from(document.images || []).map(waitForImage);
-  return [...heroTasks, ...pageImageTasks, fontsReady()];
+  const seen = new Set();
+  const tasks = [];
+
+  const addSource = (url, existingImg = null) => {
+    if (!url) return;
+    let absolute;
+    try {
+      absolute = new URL(url, document.baseURI).href;
+    } catch {
+      return;
+    }
+    if (seen.has(absolute)) return;
+    seen.add(absolute);
+
+    let img = existingImg;
+    if (!img) {
+      img = new Image();
+      img.decoding = "async";
+      img.src = absolute;
+    } else if (img.loading === "lazy") {
+      img.loading = "eager";
+    }
+    tasks.push(waitForImage(img));
+  };
+
+  heroSources.forEach((src) => addSource(src, null));
+  Array.from(document.images || []).forEach((img) => {
+    addSource(img.currentSrc || img.src || img.getAttribute("src"), img);
+  });
+
+  tasks.push(fontsReady());
+  return tasks;
 }
 
-/**
- * Convierte una lista de tareas en una promesa única con progreso consultable.
- * La promesa devuelta expone `getProgress()` para el preloader.
- */
 export function trackAssets(tasks) {
   const total = tasks.length;
   let remaining = total;

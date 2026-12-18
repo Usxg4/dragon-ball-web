@@ -1,8 +1,4 @@
-/**
- * Dragon Ball — ¿Justicia o Poder?
- * Orquestador único: vistas → cursor → preloader → capa de movimiento.
- */
-import { content, sceneCount, heroSources } from "./data/content.js";
+import { content, brand, sceneCount, heroSources } from "./data/content.js";
 import { splitTitles, collectPreloadTasks, trackAssets } from "./core/dom.js";
 import { initKiCursor } from "./core/cursor.js";
 
@@ -11,6 +7,7 @@ import { renderMarquee } from "./views/marqueeView.js";
 import { renderDuelCards } from "./views/duelView.js";
 import { renderTimeline } from "./views/timelineView.js";
 import { renderPiccolo } from "./views/piccoloView.js";
+import { renderBrand } from "./views/brandView.js";
 
 import { runPreloader } from "./motion/preloaderMotion.js";
 import { initHeroMotion } from "./motion/heroMotion.js";
@@ -19,7 +16,12 @@ import { initScrollReveals } from "./motion/scrollReveals.js";
 
 function registerPlugins() {
   if (typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined") {
-    window.gsap.registerPlugin(window.ScrollTrigger);
+    const gsap = window.gsap;
+    const ScrollTrigger = window.ScrollTrigger;
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.ticker.lagSmoothing(0);
+    gsap.config({ force3D: false });
+    ScrollTrigger.config({ ignoreMobileResize: true });
     return true;
   }
   return false;
@@ -31,30 +33,38 @@ function renderViews() {
   renderDuelCards(content.duelCards);
   renderTimeline(content.timeline);
   renderPiccolo(content.piccolo);
+  renderBrand(brand);
   splitTitles();
 }
 
 function initMotion() {
-  initHeroMotion();
+  const heroMotion = initHeroMotion();
   initHorizontalDuel();
   initScrollReveals();
+
   window.ScrollTrigger.refresh();
+  return heroMotion;
 }
 
 function boot() {
   const hasGsap = registerPlugins();
 
-  // 1) Capa de presentación
   renderViews();
 
-  // 2) Cursor Ki (mismo comportamiento que el script original)
   initKiCursor();
 
-  // 3) Preloader sincronizado con la carga real de assets
   const assetsPromise = trackAssets(collectPreloadTasks(heroSources));
-  runPreloader(assetsPromise, () => {
-    // 4) Capa de movimiento (solo si GSAP + ScrollTrigger están disponibles)
-    if (hasGsap) initMotion();
+  let heroMotion = null;
+
+  runPreloader(assetsPromise, {
+    onPrepare: () => {
+      if (hasGsap) heroMotion = initMotion();
+    },
+    onReveal: () => {
+      if (heroMotion && typeof heroMotion.playHeroIntro === "function") {
+        heroMotion.playHeroIntro();
+      }
+    }
   });
 }
 

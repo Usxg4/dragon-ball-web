@@ -1,6 +1,3 @@
-/* =========================================================
-   Reset, tipografía base, utilidades y cursor Ki.
-   ========================================================= */
 
 *,
 *::before,
@@ -11,8 +8,9 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   overflow-x: clip;
+  overflow-y: scroll;
   background-color: var(--bg-dark);
   color: var(--text-main);
   font-family: var(--font-sans);
@@ -70,7 +68,6 @@ a {
   text-decoration: none;
 }
 
-/* Orbe de 4 estrellas (marca decorativa, 100% CSS) */
 .orb {
   --orb-size: 44px;
   position: relative;
@@ -105,13 +102,6 @@ a {
   50% { transform: translateY(-6px) rotate(4deg); }
 }
 
-/* =========================
-   CURSOR DE ENERGÍA KI
-   (bloque intacto) — estilos sin cambios
-   ========================= */
-/* =========================
-   CURSOR DE ENERGÍA KI
-   ========================= */
 #ki-canvas {
   position: fixed;
   inset: 0;
@@ -131,15 +121,15 @@ a {
   background: radial-gradient(circle, #fff7d6 0%, var(--ki-gold) 45%, var(--ki-orange) 100%);
   box-shadow: 0 0 16px var(--ki-orange), 0 0 32px rgba(255, 122, 24, 0.7);
   transform: translate(-50%, -50%);
+  will-change: transform, opacity;
   pointer-events: none;
   z-index: 9001;
-  transition: width 0.2s ease, height 0.2s ease, opacity 0.2s ease;
+  transition: scale 0.22s var(--ease-out), opacity 0.2s ease;
   opacity: 0;
 }
 
 #ki-dot.is-hover {
-  width: 28px;
-  height: 28px;
+  scale: 2;
 }
 
 @media (pointer: fine) {
@@ -159,12 +149,6 @@ a {
   }
 }
 
-/* =========================
-   UTILIDADES TIPOGRÁFICAS
-   ========================= */
-/* =========================
-   UTILIDADES TIPOGRÁFICAS
-   ========================= */
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -178,11 +162,9 @@ a {
   margin-bottom: 0.9rem;
   border-radius: 999px;
   color: var(--eyebrow-color, #ffb27a);
-  background: rgba(6, 8, 13, 0.55);
+  background: rgba(6, 8, 13, 0.82);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-color: color-mix(in srgb, var(--eyebrow-color, #ffb27a) 40%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55);
 }
 
@@ -225,5 +207,39 @@ a {
 
 .giant-title .char {
   display: inline-block;
-  will-change: transform, opacity;
+  transform-origin: bottom center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body.loading #goku-black .char,
+  body.loading #goku-black .eyebrow,
+  body.loading #goku-black .hero-tagline,
+  body.loading #goku-black .scroll-hint {
+    opacity: 0;
+  }
+}
+
+.duel-card {
+  transition: border-color 0.28s ease;
+}
+
+.duel-card.is-active {
+  border-color: color-mix(in srgb, var(--card-accent, #f43f5e) 62%, rgba(255, 255, 255, 0.22));
+}
+
+.timeline-dot {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+
+.timeline-dot.is-active {
+  transform: translate(-50%, -50%) scale(1.45);
+  box-shadow: 0 0 22px var(--dot-color, var(--ki-orange)), 0 0 38px rgba(255, 196, 61, 0.45);
+}
+
+.counter-value {
+  font-variant-numeric: tabular-nums;
+}
+
+.final-question > span {
+  display: inline-block;
 }

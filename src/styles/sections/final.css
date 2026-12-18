@@ -1,6 +1,3 @@
-/* =========================
-   SECCIÓN FINAL + FOOTER
-   ========================= */
 .final-section {
   position: relative;
   isolation: isolate;
@@ -39,8 +36,7 @@
   transform: translate(-50%, -54%);
   border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(circle, rgba(255, 122, 24, 0.22) 0%, rgba(24, 160, 251, 0.12) 38%, transparent 68%);
-  filter: blur(18px);
+  background: radial-gradient(circle, rgba(255, 122, 24, 0.24) 0%, rgba(255, 122, 24, 0.12) 34%, rgba(24, 160, 251, 0.1) 52%, transparent 70%);
 }
 
 .final-center {
@@ -87,14 +83,12 @@
   padding: 0.95rem 1.4rem 0.95rem 2.2rem;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.26);
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.1);
   color: #ffffff;
   font-family: var(--font-sans);
   font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: 0.02em;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   cursor: pointer;
   transition: transform 0.3s var(--ease-out), background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }

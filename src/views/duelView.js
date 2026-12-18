@@ -1,6 +1,5 @@
 import { qs } from "../core/dom.js";
 
-/** Inyecta las tarjetas 01–04 del scroll horizontal en #horizontal-track. */
 export function renderDuelCards(cards) {
   const track = qs("#horizontal-track");
   if (!track) return;
@@ -27,7 +26,7 @@ export function renderDuelCards(cards) {
     article.style.setProperty("--card-accent", card.accent);
     article.innerHTML = `
       <div class="duel-card-media">
-        <img src="${card.img}" alt="${card.alt || card.badge + " — " + card.title}" width="${card.width || 1920}" height="${card.height || 1080}" style="object-position:${card.position || "50% 50%"}" draggable="false" />
+        <img src="${card.img}" alt="${card.alt || card.badge + " — " + card.title}" width="${card.width || 1920}" height="${card.height || 1080}" loading="eager" decoding="async" style="object-position:${card.position || "50% 50%"}" draggable="false" />
         <span class="duel-badge">${card.badge}</span>
       </div>
       <div class="duel-card-body">

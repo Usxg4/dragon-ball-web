@@ -1,6 +1,5 @@
 import { qs, shortLabel } from "../core/dom.js";
 
-/** Renderiza una fila del carrusel (duplicada para el bucle sin saltos). */
 function fillMarqueeRow(containerId, items) {
   const el = qs(`#${containerId}`);
   if (!el) return;
@@ -9,14 +8,13 @@ function fillMarqueeRow(containerId, items) {
     .map(
       (item) => `
         <div class="gallery-thumb" data-label="${item.alt}">
-          <img src="${item.img}" alt="${item.alt}" width="480" height="480" style="object-position:${item.position || "50% 50%"}" draggable="false" />
+          <img src="${item.img}" alt="${item.alt}" width="480" height="480" loading="eager" decoding="async" style="object-position:${item.position || "50% 50%"}" draggable="false" />
           <span class="gallery-label" aria-hidden="true">${item.label || shortLabel(item.alt)}</span>
         </div>`
     )
     .join("");
 }
 
-/** Doble galería infinita, marquesina de kanjis y contador real de escenas. */
 export function renderMarquee(data, sceneCount) {
   fillMarqueeRow("marquee-row-1", data.marqueeRow1);
   fillMarqueeRow("marquee-row-2", data.marqueeRow2);
