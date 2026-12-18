@@ -16,7 +16,7 @@ Dirección creativa, narrativa editorial y frontend de alto rendimiento sin fram
 <br />
 
 <a href="https://usxg4.github.io/dragon-ball-web/">
-  <img src="https://img.shields.io/badge/VER_LANDING_PAGE_EN_VIVO-usxg4.github.io%2Fdragon--ball--web-BE123C?style=for-the-badge&logo=githubpages&logoColor=white" alt="Ver landing page en vivo" />
+  <img src="https://img.shields.io/badge/VER_LANDING_PAGE_EN_VIVO-usxg4.github.io%2Fdragon--ball--web-BE123C?style=for-the-badge&logo=githubpages&labelColor=111827&logoColor=F59E0B" alt="Ver landing page en vivo" />
 </a>
 
 ### [usxg4.github.io/dragon-ball-web](https://usxg4.github.io/dragon-ball-web/)
@@ -116,7 +116,7 @@ Concepto, diseño editorial, arquitectura frontend y animación.
   <img src="https://img.shields.io/badge/GitHub-Usxg4-111827?style=for-the-badge&logo=github&logoColor=white" alt="Perfil de GitHub de Usxg4" />
 </a>
 <a href="https://usxg4.github.io/dragon-ball-web/">
-  <img src="https://img.shields.io/badge/LANDING_PAGE_EN_VIVO-BE123C?style=for-the-badge&logo=githubpages&logoColor=white" alt="Landing page en vivo" />
+  <img src="https://img.shields.io/badge/LANDING_PAGE_EN_VIVO-BE123C?style=for-the-badge&logo=githubpages&labelColor=111827&logoColor=F59E0B" alt="Landing page en vivo" />
 </a>
 
 <br /><br />
